@@ -1,0 +1,14 @@
+---
+- name: Read switch facts
+  hosts: leaves
+  gather_facts: false
+  tasks:
+    - name: Collect EOS facts
+      arista.eos.eos_facts:
+        gather_subset:
+          - min
+      register: eos_info
+
+    - name: Show EOS version
+      ansible.builtin.debug:
+        var: eos_info.ansible_facts.ansible_net_version

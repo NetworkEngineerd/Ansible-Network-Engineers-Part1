@@ -1,0 +1,13 @@
+---
+leaves:
+  hosts:
+    leaf1:
+      ansible_host: 192.0.2.11
+    leaf2:
+      ansible_host: 192.0.2.12
+  vars:
+    ansible_connection: ansible.netcommon.network_cli
+    ansible_network_os: arista.eos.eos
+    ansible_user: automation
+    ansible_become: true
+    ansible_become_method: enable
